@@ -1,3 +1,4 @@
+import { MotionConfig } from 'motion/react'
 import { ThemeProvider } from './context/ThemeContext'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -45,8 +46,10 @@ function AppContent() {
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <AppContent />
-    </ThemeProvider>
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider>
+        <AppContent />
+      </ThemeProvider>
+    </MotionConfig>
   )
 }

@@ -392,8 +392,10 @@ function Projects() {
                         </div>
 
                         {/* Interactive Image Preview with touch swipe & zoom trigger */}
-                        <div
-                          className="relative cursor-pointer group/img overflow-hidden bg-slate-100/60 dark:bg-black/40 flex items-center justify-center p-2 min-h-[220px] touch-pan-y"
+                        <button
+                          type="button"
+                          aria-label={`Expand project image: ${project.title}`}
+                          className="project-preview-trigger relative cursor-pointer group/img overflow-hidden bg-slate-100/60 dark:bg-black/40 flex items-center justify-center p-2 min-h-[220px] touch-pan-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-600 dark:focus-visible:ring-cyan-300"
                           onClick={() => setLightboxData({ project, view: currentView })}
                           onTouchStart={(e) => {
                             setTouchState({ startX: e.touches[0].clientX, startY: e.touches[0].clientY })
@@ -412,19 +414,24 @@ function Projects() {
                             }
                           }}
                         >
-                          <img
+                          <motion.img
+                            key={currentView}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            whileHover={{ scale: 1.02 }}
+                            transition={{ duration: 0.24, ease: 'easeOut' }}
                             src={currentView === 'output' ? project.realImage : project.secondaryImage}
                             alt={project.title}
                             loading="lazy"
                             decoding="async"
-                            className="max-h-64 w-full object-contain rounded-lg transition-transform duration-300 group-hover/img:scale-[1.02] gpu-layer"
+                            className="max-h-64 w-full object-contain rounded-lg gpu-layer"
                           />
-                          <div className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                          <span className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center gap-2">
                             <span className="rounded-lg bg-black/80 px-3 py-1.5 font-mono text-xs text-white shadow-lg border border-white/20">
                               Click to Expand ↗
                             </span>
-                          </div>
-                        </div>
+                          </span>
+                        </button>
 
                         {/* Caption */}
                         <div className="border-t border-slate-200 dark:border-slate-800/80 bg-slate-100 dark:bg-slate-900/40 px-3.5 py-2">

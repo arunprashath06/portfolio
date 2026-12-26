@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
-import StarryName from './StarryName'
 
 function Hero() {
   const [activeTab, setActiveTab] = useState('forecast') // 'forecast' | 'llm' | 'paging'
@@ -110,10 +109,12 @@ function Hero() {
             </span>
           </div>
 
-          {/* Name Heading with Interactive Starry Sky Hover Effect */}
-          <div className="mt-3">
-            <StarryName />
-          </div>
+          <h1 className="group relative z-10 mt-4 text-4xl sm:text-6xl lg:text-6xl xl:text-7xl font-extrabold leading-[1.05] tracking-tight">
+            <span className="text-slate-900 dark:text-white transition-colors duration-300 drop-shadow-sm">Arun</span>{' '}
+            <span className="bg-gradient-to-r from-cyan-500 via-sky-500 to-purple-600 dark:from-cyan-300 dark:via-sky-400 dark:to-purple-400 bg-clip-text text-transparent drop-shadow-[0_0_35px_rgba(34,211,238,0.25)] transition-all duration-300 group-hover:drop-shadow-[0_0_45px_rgba(34,211,238,0.6)]">
+              Prashath
+            </span>
+          </h1>
 
           {/* Subheading / Tagline */}
           <p className="mt-3 text-lg sm:text-xl lg:text-2xl font-semibold tracking-tight text-cyan-800 dark:text-cyan-200/90">
